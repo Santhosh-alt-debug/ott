@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stackly — Cinema Without Limits</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo-wrap"><div class="splash-ring"></div><div style="font-family:var(--font-display);font-size:2rem;letter-spacing:.12em;color:var(--cream)">S</div></div>
+  <div class="splash-word">Stackly</div>
+  <div class="splash-line"></div>
+  <div class="splash-tag">Cinema Without Limits</div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html">
+    <div class="nav-logo-main">STACK<span>LY</span></div>
+    <div class="nav-logo-sub">Cinema Without Limits</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="movies.html">Movies</a></li>
+    <li><a href="series.html">Series</a></li>
+    <li><a href="originals.html">Originals</a></li>
+    <li><a href="plans.html">Plans</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-nav-login">Login</a>
+    <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="javascript:history.back()" class="mobile-back-btn">&#8592; Back</a>
+  <a href="index.html">Home</a><a href="movies.html">Movies</a>
+  <a href="series.html">Series</a><a href="originals.html">Originals</a><a href="plans.html">Plans</a>
+  <div class="mobile-menu-cta">
+    <a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a>
+    <a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a>
+  </div>
+</div>
+
+<!-- ═══ HERO — VIDEO BACKGROUND ═══ -->
+<section style="position:relative;height:100vh;min-height:600px;overflow:hidden">
+
+  <!-- Video background -->
+  <video autoplay muted loop playsinline
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(0.6) saturate(0.5) sepia(0.3) contrast(1.1)">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-smoke-rising-from-the-streets-of-a-city-4073-large.mp4" type="video/mp4"/>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-night-city-street-light-reflections-on-pavement-4024-large.mp4" type="video/mp4"/>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-person-walking-in-the-rain-4030-large.mp4" type="video/mp4"/>
+  </video>
+
+  <!-- Fallback bg image if video doesn't load -->
+  <div style="position:absolute;inset:0;z-index:0;background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1920&h=1080&fit=crop&fm=webp');background-size:cover;background-position:center;opacity:0.5;filter:sepia(0.4) saturate(0.6)"></div>
+
+  <!-- Gradient overlays -->
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(5,4,2,0.97) 0%,rgba(10,7,4,0.75) 55%,rgba(10,7,4,0.35) 100%)"></div>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(10,9,12,1) 0%,transparent 35%)"></div>
+  <div style="position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 70% at 10% 50%,rgba(201,140,30,0.1) 0%,transparent 60%)"></div>
+
+  <!-- Gold left accent -->
+  <div style="position:absolute;left:0;top:0;bottom:0;width:3px;z-index:2;background:linear-gradient(to bottom,transparent,var(--gold) 40%,transparent)"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h)+50px) 5% 60px;margin-left:8%">
+
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div style="width:30px;height:1px;background:var(--gold)"></div>
+      <span style="font-family:var(--font-serif);font-style:italic;font-size:.88rem;color:var(--gold)">Stackly Premium &nbsp;&#183;&nbsp; Now Streaming</span>
+    </div>
+
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.8rem,6.5vw,5.5rem);line-height:.92;letter-spacing:.02em;margin-bottom:6px;color:var(--cream)">CINEMA</h1>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.8rem,6.5vw,5.5rem);line-height:.92;letter-spacing:.02em;margin-bottom:6px;color:var(--gold)">WITHOUT</h1>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.8rem,6.5vw,5.5rem);line-height:.92;letter-spacing:.02em;margin-bottom:28px;color:var(--cream)">LIMITS</h1>
+
+    <div style="width:48px;height:2px;background:var(--gold);margin-bottom:20px"></div>
+
+    <p style="font-family:var(--font-serif);font-style:italic;font-size:1rem;color:rgba(245,240,232,.65);line-height:1.8;margin-bottom:34px;max-width:480px">
+      Bollywood. South Indian. Hollywood. Stackly Originals.<br/>
+      10,000+ titles in 14 languages — streamed in 4K HDR on every device.
+    </p>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:50px">
+      <button class="btn-gold" data-404>&#9654; &nbsp; Start Watching</button>
+      <button class="btn-outline" data-404>View Plans</button>
+    </div>
+
+    <div style="display:flex;gap:36px;flex-wrap:wrap;padding-left:0">
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--cream)" data-count="10000" data-suffix="+">0</div>
+        <div style="font-size:.6rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:3px">Titles</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--cream)" data-count="50" data-suffix="M+">0</div>
+        <div style="font-size:.6rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:3px">Viewers</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--cream)" data-count="14">0</div>
+        <div style="font-size:.6rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:3px">Languages</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:1.7rem;color:var(--cream)">4K</div>
+        <div style="font-size:.6rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:3px">HDR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div style="position:absolute;bottom:26px;left:8%;z-index:4;font-family:var(--font-serif);font-style:italic;font-size:.75rem;color:rgba(212,201,176,.5);display:flex;align-items:center;gap:8px">
+    Scroll to explore &nbsp;&#8595;
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    Kalki 2898 AD &#8212; Now Streaming <span class="t-sep">&#9670;</span> Pushpa 2 &#8212; Full Movie <span class="t-sep">&#9670;</span> Oppenheimer &#8212; 4K HDR <span class="t-sep">&#9670;</span> Animal &#8212; Director&#8217;s Cut <span class="t-sep">&#9670;</span> Dune Part Two &#8212; 4K <span class="t-sep">&#9670;</span> RRR &#8212; Telugu &amp; Hindi <span class="t-sep">&#9670;</span> Leo &#8212; Tamil Version <span class="t-sep">&#9670;</span> Stree 2 &#8212; Now Streaming <span class="t-sep">&#9670;</span> KGF 2 &#8212; 4K Remaster <span class="t-sep">&#9670;</span> Kalki 2898 AD &#8212; Now Streaming <span class="t-sep">&#9670;</span> Pushpa 2 &#8212; Full Movie <span class="t-sep">&#9670;</span> Oppenheimer &#8212; 4K HDR <span class="t-sep">&#9670;</span>
+  </div>
+</div>
+
+<!-- TRENDING BOLLYWOOD -->
+<section class="sec">
+  <div class="sec-rule">
+    <div class="sec-rule-gold"></div>
+    <div class="sec-rule-label">Trending Bollywood</div>
+    <div class="sec-rule-sub">&nbsp;&#8212; this week</div>
+    <div class="sec-rule-line"></div>
+    <button class="sec-see-all" data-404>See All &#8594;</button>
+  </div>
+  <div class="movie-grid"><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&h=300&fit=crop&fm=webp" alt="Animal" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Animal</div>
+    <div class="movie-card-genre">Action · Drama</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.4</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&h=300&fit=crop&fm=webp" alt="Jawan" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Jawan</div>
+    <div class="movie-card-genre">Action · Thriller</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.1</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=500&h=300&fit=crop&fm=webp" alt="Dunki" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Dunki</div>
+    <div class="movie-card-genre">Drama · Comedy</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 7.9</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&h=300&fit=crop&fm=webp" alt="Pathaan" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Pathaan</div>
+    <div class="movie-card-genre">Action · Spy</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.0</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&h=300&fit=crop&fm=webp" alt="Rocky Aur Rani" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Rocky Aur Rani</div>
+    <div class="movie-card-genre">Romance · Drama</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 7.8</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=500&h=300&fit=crop&fm=webp" alt="Stree 2" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Stree 2</div>
+    <div class="movie-card-genre">Horror · Comedy</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.8</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&h=300&fit=crop&fm=webp" alt="12th Fail" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">12th Fail</div>
+    <div class="movie-card-genre">Drama · Biopic</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.1</span><span>Hindi</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=500&h=300&fit=crop&fm=webp" alt="Fighter" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Fighter</div>
+    <div class="movie-card-genre">Action · War</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 7.7</span><span>Hindi</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- FEATURED STRIP — SOUTH INDIAN -->
+<div class="feat-strip">
+  <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=1600&h=500&fit=crop&fm=webp" alt="Pushpa 2"/>
+  <div class="feat-strip-over">
+    <div>
+      <div class="feat-eyebrow">Blockbuster &#183; Telugu</div>
+      <div class="feat-title">PUSHPA 2<span>: THE RULE</span></div>
+      <div class="feat-desc">Allu Arjun returns as Pushpa Raj &#8212; the highest-grossing Indian film of all time. Now streaming in 4K.</div>
+      <div class="feat-btns">
+        <button class="btn-gold" data-404>&#9654; Watch Now</button>
+        <button class="btn-outline" data-404>More Info</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOUTH INDIAN ROW -->
+<section class="sec" style="padding-top:0">
+  <div class="sec-rule">
+    <div class="sec-rule-gold"></div>
+    <div class="sec-rule-label">South Indian Hits</div>
+    <div class="sec-rule-sub">&nbsp;&#8212; Tamil &#183; Telugu &#183; Kannada</div>
+    <div class="sec-rule-line"></div>
+    <button class="sec-see-all" data-404>See All &#8594;</button>
+  </div>
+  <div class="movie-grid"><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?w=500&h=300&fit=crop&fm=webp" alt="Kalki 2898 AD" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Kalki 2898 AD</div>
+    <div class="movie-card-genre">Sci-Fi · Epic</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.1</span><span>Telugu</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=500&h=300&fit=crop&fm=webp" alt="RRR" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">RRR</div>
+    <div class="movie-card-genre">Action · Historical</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.0</span><span>Telugu</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&h=300&fit=crop&fm=webp" alt="Leo" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Leo</div>
+    <div class="movie-card-genre">Action · Crime</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.5</span><span>Tamil</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?w=500&h=300&fit=crop&fm=webp" alt="Jailer" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Jailer</div>
+    <div class="movie-card-genre">Action · Drama</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.3</span><span>Tamil</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1553481187-be93c21490a9?w=500&h=300&fit=crop&fm=webp" alt="KGF Chapter 2" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">KGF Chapter 2</div>
+    <div class="movie-card-genre">Action · Crime</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.7</span><span>Kannada</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=500&h=300&fit=crop&fm=webp" alt="Vikram" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Vikram</div>
+    <div class="movie-card-genre">Action · Thriller</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.6</span><span>Tamil</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=500&h=300&fit=crop&fm=webp" alt="Pushpa 2" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Pushpa 2</div>
+    <div class="movie-card-genre">Action · Crime</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.2</span><span>Telugu</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&h=300&fit=crop&fm=webp" alt="Ponniyin Selvan 2" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Ponniyin Selvan 2</div>
+    <div class="movie-card-genre">Historical · Epic</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.4</span><span>Tamil</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- GENRE CATEGORIES - CLEAN GRID -->
+<section style="padding:48px 5%;background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-rule" style="margin-bottom:32px">
+    <div class="sec-rule-gold"></div>
+    <div class="sec-rule-label">Browse by Genre</div>
+    <div class="sec-rule-line"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:16px">
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#128165;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">ACTION</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#127917;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">DRAMA</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#128123;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">HORROR</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#128640;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">SCI-FI</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#128149;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">ROMANCE</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#9889;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">THRILLER</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid var(--border);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.4)">
+        <img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#128373;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--cream)">CRIME</div>
+    </div>
+    <div data-404 style="cursor:pointer;text-align:center;padding:20px 8px;background:var(--ink3);border:1px solid rgba(201,168,76,.3);transition:border-color .2s,transform .2s" onmouseenter="this.style.borderColor='var(--gold)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.borderColor='rgba(201,168,76,.3)';this.style.transform='translateY(0)'">
+      <div style="width:56px;height:56px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid rgba(201,168,76,.6)">
+        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=112&h=112&fit=crop&fm=webp" style="width:100%;height:100%;object-fit:cover;filter:brightness(.7)"/>
+      </div>
+      <div style="font-size:1.3rem;margin-bottom:5px">&#127775;</div>
+      <div style="font-family:var(--font-display);font-size:.62rem;letter-spacing:.12em;color:var(--gold)">ORIGINALS</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOLLYWOOD ROW -->
+<section class="sec">
+  <div class="sec-rule">
+    <div class="sec-rule-gold"></div>
+    <div class="sec-rule-label">Hollywood Blockbusters</div>
+    <div class="sec-rule-sub">&nbsp;&#8212; 4K &#183; Dolby</div>
+    <div class="sec-rule-line"></div>
+    <button class="sec-see-all" data-404>See All &#8594;</button>
+  </div>
+  <div class="movie-grid"><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500&h=300&fit=crop&fm=webp" alt="Oppenheimer" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Oppenheimer</div>
+    <div class="movie-card-genre">Biography · Drama</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.9</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=300&fit=crop&fm=webp" alt="Dune: Part Two" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Dune: Part Two</div>
+    <div class="movie-card-genre">Sci-Fi · Epic</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.7</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">HD</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=500&h=300&fit=crop&fm=webp" alt="The Batman" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">The Batman</div>
+    <div class="movie-card-genre">Crime · Thriller</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.3</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=500&h=300&fit=crop&fm=webp" alt="Avatar 2" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Avatar 2</div>
+    <div class="movie-card-genre">Sci-Fi · Adventure</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 7.9</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=500&h=300&fit=crop&fm=webp" alt="Killers of Flower Moon" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Killers of Flower Moon</div>
+    <div class="movie-card-genre">Crime · History</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.1</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500&h=300&fit=crop&fm=webp" alt="Mission Impossible 8" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Mission Impossible 8</div>
+    <div class="movie-card-genre">Action · Spy</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.4</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=500&h=300&fit=crop&fm=webp" alt="John Wick 4" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">John Wick 4</div>
+    <div class="movie-card-genre">Action · Crime</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.0</span><span>English</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge">4K</div><img class="movie-card-img" src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=500&h=300&fit=crop&fm=webp" alt="Poor Things" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Poor Things</div>
+    <div class="movie-card-genre">Fantasy · Drama</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.2</span><span>English</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-item"><div class="stats-bar-num" data-count="10000" data-suffix="+">0</div><div class="stats-bar-label">Titles Streaming</div></div>
+  <div class="stats-bar-item"><div class="stats-bar-num" data-count="50" data-suffix="M+">0</div><div class="stats-bar-label">Subscribers</div></div>
+  <div class="stats-bar-item"><div class="stats-bar-num" data-count="14">0</div><div class="stats-bar-label">Indian Languages</div></div>
+  <div class="stats-bar-item"><div class="stats-bar-num">4K HDR</div><div class="stats-bar-label">Streaming Quality</div></div>
+</div>
+
+<!-- ORIGINALS ROW -->
+<section class="sec">
+  <div class="sec-rule">
+    <div class="sec-rule-gold"></div>
+    <div class="sec-rule-label">Stackly Originals</div>
+    <div class="sec-rule-sub">&nbsp;&#8212; exclusive to Stackly</div>
+    <div class="sec-rule-line"></div>
+    <a href="originals.html" class="sec-see-all">View All &#8594;</a>
+  </div>
+  <div class="movie-grid"><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&h=300&fit=crop&fm=webp" alt="Neon Empire" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Neon Empire</div>
+    <div class="movie-card-genre">Sci-Fi · Cyberpunk</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.4</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=500&h=300&fit=crop&fm=webp" alt="The Signal" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">The Signal</div>
+    <div class="movie-card-genre">Sci-Fi · Mystery</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.7</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=500&h=300&fit=crop&fm=webp" alt="Cipher" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Cipher</div>
+    <div class="movie-card-genre">Spy · Thriller</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.0</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=500&h=300&fit=crop&fm=webp" alt="Dark Origins" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Dark Origins</div>
+    <div class="movie-card-genre">Thriller · Mystery</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.2</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=500&h=300&fit=crop&fm=webp" alt="Zero Hour" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Zero Hour</div>
+    <div class="movie-card-genre">Historical · War</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.9</span><span>Film</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=500&h=300&fit=crop&fm=webp" alt="The Void" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">The Void</div>
+    <div class="movie-card-genre">Drama · Supernatural</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.7</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1485470733090-0aae1788d5af?w=500&h=300&fit=crop&fm=webp" alt="Northern Lights" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Northern Lights</div>
+    <div class="movie-card-genre">Thriller · Nature</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 8.3</span><span>Series</span></div>
+  </div>
+</div><div class="movie-card" data-404>
+  <div style="position:relative">
+    <div class="movie-card-badge orig">Original</div>
+    <img class="movie-card-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=500&h=300&fit=crop&fm=webp" alt="Kali Rising" loading="lazy"/>
+    <div class="movie-card-play">&#9654;</div>
+  </div>
+  <div class="movie-card-body">
+    <div class="movie-card-title">Kali Rising</div>
+    <div class="movie-card-genre">Mythology · Action</div>
+    <div class="movie-card-meta"><span class="rating">&#9733; 9.0</span><span>Film</span></div>
+  </div>
+</div></div>
+</section>
+
+<!-- PLANS SECTION -->
+<section class="plans-sec">
+  <div class="plans-hdr">
+    <h2>Pick Your <span>Plan</span></h2>
+    <p>Start free. No commitment. Cancel anytime.</p>
+  </div>
+  <div class="plans-row" style="max-width:900px;margin:0 auto">
+    <div class="plan">
+      <div class="plan-tier">Basic</div>
+      <div class="plan-cost"><sup>&#8377;</sup>149</div>
+      <div class="plan-per">per month</div>
+      <ul class="plan-feats">
+        <li>HD Streaming (720p)</li><li>1 Screen at a time</li><li>5,000+ Titles</li><li>14 Languages</li>
+        <li class="off">Stackly Originals</li><li class="off">Offline Download</li><li class="off">4K &amp; Dolby Vision</li>
+      </ul>
+      <button class="plan-cta" data-404>Get Started</button>
+    </div>
+    <div class="plan hot">
+      <div class="plan-hot-tag">Most Popular</div>
+      <div class="plan-tier">Standard</div>
+      <div class="plan-cost"><sup>&#8377;</sup>299</div>
+      <div class="plan-per">per month</div>
+      <ul class="plan-feats">
+        <li>Full HD + 4K</li><li>2 Screens at once</li><li>10,000+ Titles</li><li>14 Languages</li>
+        <li>All Stackly Originals</li><li>25 Offline Downloads</li><li class="off">Dolby Vision &amp; Atmos</li>
+      </ul>
+      <button class="plan-cta" data-404>Get Started</button>
+    </div>
+    <div class="plan">
+      <div class="plan-tier">Premium</div>
+      <div class="plan-cost"><sup>&#8377;</sup>499</div>
+      <div class="plan-per">per month</div>
+      <ul class="plan-feats">
+        <li>4K + Dolby Vision</li><li>4 Screens at once</li><li>All 10,000+ Titles</li><li>14 Languages</li>
+        <li>All Stackly Originals</li><li>Unlimited Downloads</li><li>Dolby Vision &amp; Atmos</li>
+      </ul>
+      <button class="plan-cta" data-404>Get Started</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="f-brand-name" data-logo-click style="cursor:pointer">STACK<span>LY</span></div>
+      <div class="f-brand-tag">Cinema Without Limits</div>
+      <p class="f-brand-desc">India&#8217;s premium OTT platform &#8212; Bollywood, South Indian, Hollywood, and Stackly Originals in 4K HDR on every device.</p>
+      <div class="f-brand-addr">&#128205; Chinna Thirupathi, Salem, Tamil Nadu, India</div>
+      <div class="f-socials">
+        <a href="404.html" class="f-soc">f</a><a href="404.html" class="f-soc">&#120143;</a>
+        <a href="404.html" class="f-soc">in</a><a href="404.html" class="f-soc">&#9654;</a><a href="404.html" class="f-soc">&#128247;</a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="movies.html">Movies</a></li>
+      <li><a href="series.html">Series</a></li><li><a href="originals.html">Originals</a></li>
+      <li><a href="plans.html">Plans</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Company</h4><ul>
+      <li><a href="404.html">About Stackly</a></li><li><a href="404.html">Careers</a></li>
+      <li><a href="404.html">Press</a></li><li><a href="404.html">Blog</a></li>
+      <li><a href="404.html">Contact Us</a></li>
+    </ul></div>
+    <div class="f-col"><h4>Support</h4><ul>
+      <li><a href="404.html">Help Centre</a></li><li><a href="404.html">Account</a></li>
+      <li><a href="404.html">Devices</a></li><li><a href="404.html">Parental Controls</a></li>
+    </ul></div>
+    <div class="f-col f-nl"><h4>Newsletter</h4>
+      <p>New releases and Stackly Originals delivered to your inbox every week.</p>
+      <div class="nl-form">
+        <input class="nl-inp" type="email" placeholder="your@email.com"/>
+        <button class="nl-btn">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <div class="f-copy">&#169; 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</div>
+    <div class="f-links">
+      <a href="404.html">Privacy Policy</a><a href="404.html">Terms of Use</a><a href="404.html">Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup-box">
+    <div class="popup-icon">&#9888;&#65039;</div>
+    <div class="popup-title">Notice</div>
+    <p class="popup-desc"></p>
+    <button class="popup-close" onclick="closePopup()">Got It</button>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>404 &#8212; Stackly</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .err-page{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      flex-direction:column;text-align:center;padding:40px 5%;
+      background:radial-gradient(ellipse at center bottom,rgba(201,168,76,0.07) 0%,var(--ink) 65%);
+    }
+    .err-num{
+      font-family:var(--font-display);font-size:clamp(7rem,18vw,14rem);
+      line-height:1;color:var(--gold);opacity:0.18;
+      position:absolute;user-select:none;pointer-events:none;
+      letter-spacing:0.05em;
+    }
+    .err-content{position:relative;z-index:1;max-width:480px}
+    .err-icon{font-size:3.5rem;margin-bottom:20px;display:block}
+    .err-title{
+      font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.4rem);
+      letter-spacing:0.08em;color:var(--cream);margin-bottom:10px;
+    }
+    .err-sub{
+      font-family:var(--font-serif);font-style:italic;font-size:1rem;
+      color:var(--dim);line-height:1.7;margin-bottom:36px;
+    }
+    .err-btns{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .err-btn-home{
+      display:inline-flex;align-items:center;gap:10px;
+      font-family:var(--font-display);font-size:0.78rem;letter-spacing:0.14em;
+      text-transform:uppercase;color:var(--ink);background:var(--gold);
+      padding:14px 40px;text-decoration:none;cursor:pointer;
+      border:none;transition:all 0.25s;
+    }
+    .err-btn-home:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 6px 24px var(--gold-glow)}
+    .err-btn-back{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:var(--font-body);font-size:0.8rem;font-weight:500;
+      color:var(--cream2);background:transparent;padding:12px 28px;
+      border:1px solid rgba(245,240,232,0.15);cursor:pointer;
+      text-decoration:none;transition:all 0.25s;
+    }
+    .err-btn-back:hover{border-color:var(--gold);color:var(--gold)}
+    .err-divider{width:40px;height:1px;background:var(--gold);opacity:0.3;margin:10px auto}
+    .err-suggest{margin-top:48px;width:100%}
+    .err-suggest-title{font-family:var(--font-display);font-size:0.65rem;letter-spacing:0.2em;color:var(--dim);text-transform:uppercase;margin-bottom:20px}
+    .err-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .err-link{
+      font-family:var(--font-body);font-size:0.78rem;font-weight:500;
+      color:var(--cream2);text-decoration:none;padding:9px 20px;
+      border:1px solid var(--border);transition:all 0.2s;
+    }
+    .err-link:hover{border-color:var(--gold);color:var(--gold)}
+  </style>
+</head>
+<body>
+<nav id="navbar" style="background:rgba(10,9,12,0.97);border-bottom:1px solid var(--border)">
+  <a class="nav-logo" data-logo-click href="index.html">
+    <div class="nav-logo-main">STACK<span>LY</span></div>
+    <div class="nav-logo-sub">Cinema Without Limits</div>
+  </a>
+</nav>
+
+<div class="err-page">
+  <div class="err-num">404</div>
+  <div class="err-content">
+    <span class="err-icon">🎬</span>
+    <div class="err-title">This Scene Was Cut</div>
+    <p class="err-sub">The page you&#8217;re looking for doesn&#8217;t exist or hasn&#8217;t been released yet. Don&#8217;t worry — there&#8217;s plenty more to watch.</p>
+    <div class="err-divider"></div>
+    <div class="err-btns">
+      <a href="index.html" class="err-btn-home">&#9654; &nbsp; Back to Home</a>
+      <button class="err-btn-back" onclick="history.back()">&#8592; &nbsp; Go Back to Previous Page</button>
+    </div>
+    <div class="err-suggest">
+      <div class="err-suggest-title">Or explore</div>
+      <div class="err-links">
+        <a href="movies.html" class="err-link">Movies</a>
+        <a href="series.html" class="err-link">Series</a>
+        <a href="originals.html" class="err-link">Originals</a>
+        <a href="plans.html" class="err-link">Plans</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-overlay">
+  <div class="popup-box">
+    <div class="popup-icon">&#9888;&#65039;</div>
+    <div class="popup-title">Notice</div>
+    <p class="popup-desc"></p>
+    <button class="popup-close" onclick="closePopup()">Got It</button>
+  </div>
+</div>
+<script src="main.js"></script>
+</body>
+</html>
